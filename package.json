@@ -7,10 +7,12 @@
     "test": "test"
   },
   "scripts": {
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:frontend": "npm run dev --prefix frontend",
-    "dev:backend": "npm run dev --prefix backend",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+  "dev:frontend": "npm run dev --prefix frontend",
+  "dev:backend": "npm run dev --prefix backend",
+  "build": "npm install --prefix frontend --include=dev && npm install --prefix backend --omit=dev && npm run build:web --prefix frontend",
+  "start": "npm start --prefix backend",
+  "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
